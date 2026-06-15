@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dennis Deya | Developer Portfolio</title>
+    <style>
+        /* Base Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --accent-color: #6366f1;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Container Layout */
+        .portfolio-container {
+            width: 100%;
+            max-width: 600px;
+            margin-top: 40px;
+        }
+
+        /* Profile Header */
+        .profile-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .profile-img-placeholder {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #4f46e5, #06b6d4);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            border: 3px solid var(--glass-border);
+        }
+
+        .profile-card h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-card h2 {
+            font-size: 1rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        /* Skills Badges */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .skill-badge {
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #e0e7ff;
+        }
+
+        /* Interactive Flip Section Wrapper */
+        .section-title {
+            font-size: 1.2rem;
+            margin: 20px 0 10px 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            align-self: flex-start;
+        }
+
+        /* Upward 3D Card Flip Mechanism */
+        .card-scene {
+            width: 100%;
+            height: 220px;
+            perspective: 1000px;
+            margin-bottom: 25px;
+        }
+
+        .flip-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        /* Trigger active state class via JS for smooth mobile touches */
+        .flip-card.is-flipped {
+            transform: rotateX(-180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-front {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .card-back {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transform: rotateX(180deg);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        /* Card Typography & Layout */
+        .card-front h3 {
+            font-size: 1.3rem;
+            color: #fff;
+        }
+        .card-front .tag {
+            font-size: 0.75rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .card-front .tap-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: right;
+            font-style: italic;
+        }
+        .card-back p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+        .card-link {
+            align-self: flex-end;
+            color: #fff;
+            background: var(--accent-color);
+            padding: 6px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .card-link:hover {
+            background: #4f46e5;
+        }
+
+        /* Footer & Social Links Layout */
+        .socials-footer {
+            margin: 40px 0;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        .social-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 10px 18px;
+            border-radius: 12px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portfolio-container">
+
+        <header class="profile-card">
+            <div class="profile-img-placeholder">DD</div>
+            <h1>Dennis Deya</h1>
+            <h2>Fullstack Developer</h2>
+            
+            <div class="skills-container">
+                <span class="skill-badge">React</span>
+                <span class="skill-badge">Node.js</span>
+                <span class="skill-badge">HTML5/CSS3</span>
+                <span class="skill-badge">Python</span>
+                <span class="skill-badge">C++</span>
+                <span class="skill-badge">Java</span>
+            </div>
+        </header>
+
+        <div class="section-title">Play Store Apps (3)</div>
+
+        <div class="card-scene">
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="card-face card-front">
+                    <span class="tag">Mobile App</span>
+                    <h3>Agritech4</h3>
+                    <span class="tap-hint">Tap to view details ↑</span>
+                </div>
+                <div class="card-face card-back">
+                    <p>An innovative mobile platform targeting agricultural systems, management, and resource optimization.</p>
+                    <a href="#" class="card-link" onclick="event.stopPropagation();">Play Store</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-scene">
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="card-face card-front">
+                    <span class="tag">Mobile App</span>
+                    <h3>Aerofresh</h3>
+                    <span class="tap-hint">Tap to view details ↑</span>
+                </div>
+                <div class="card-face card-back">
+                    <p>Designed to monitor environmental freshness, airflow metrics, or connected atmospheric data displays.</p>
+                    <a href="#" class="card-link" onclick="event.stopPropagation();">Play Store</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-scene">
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="card-face card-front">
+                    <span class="tag">Mobile App</span>
+                    <h3>Walk Free</h3>
+                    <span class="tap-hint">Tap to view details ↑</span>
+                </div>
+                <div class="card-face card-back">
+                    <p>An tracking, fitness, or utility application compiled for seamless performance and native rendering.</p>
+                    <a href="#" class="card-link" onclick="event.stopPropagation();">Play Store</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="section-title">Featured Projects</div>
+
+        <div class="card-scene">
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="card-face card-front">
+                    <span class="tag">Security</span>
+                    <h3>Modern Sec</h3>
+                    <span class="tap-hint">Tap to view details ↑</span>
+                </div>
+                <div class="card-face card-back">
+                    <p>A fullstack application architecture optimized with defensive protocols and secure environment configurations.</p>
+                    <a href="#" class="card-link" onclick="event.stopPropagation();">View Project</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-scene">
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="card-face card-front">
+                    <span class="tag">Algorithms</span>
+                    <h3>Age Estimate Program</h3>
+                    <span class="tap-hint">Tap to view details ↑</span>
+                </div>
+                <div class="card-face card-back">
+                    <p>A procedural system written to parse numeric entries, date-ranges, or visual metrics for computational calculation models.</p>
+                    <a href="#" class="card-link" onclick="event.stopPropagation();">View Code</a>
+                </div>
+            </div>
+        </div>
+
+        <footer class="socials-footer">
+            <a href="https://github.com/dennisdeya" class="social-btn" target="_blank">GitHub</a>
+            <a href="#" class="social-btn" target="_blank">LinkedIn</a>
+            <a href="#" class="social-btn" target="_blank">Twitter</a>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleFlip(cardElement) {
+            cardElement.classList.toggle('is-flipped');
+        }
+    </script>
+</body>
+</html>
